@@ -1,0 +1,5 @@
+import mongoose from 'mongoose';
+const { Schema } = mongoose;
+const schema = new Schema({ shopId: { type: Schema.Types.ObjectId, required: true, index: true }, originalSaleId: { type: Schema.Types.ObjectId, ref: 'Sale' }, returnedAt: { type: Date, required: true }, refundAmount: Schema.Types.Decimal128, refundMethod: String, notes: String, operatorId: { type: Schema.Types.ObjectId, required: true }, lines: [{ productId: { type: Schema.Types.ObjectId, ref: 'Product', required: true }, qty: { type: Schema.Types.Decimal128, required: true }, disposition: { type: String, enum: ['RESALEABLE','DAMAGED','EXPIRED'], required: true }, batchId: { type: Schema.Types.ObjectId, ref: 'InventoryBatch' }, movementId: { type: Schema.Types.ObjectId, ref: 'StockMovement' }, allocations: [{ batchId: { type: Schema.Types.ObjectId, ref: 'InventoryBatch' }, qty: Schema.Types.Decimal128, movementId: { type: Schema.Types.ObjectId, ref: 'StockMovement' } }] }] }, { timestamps: true, versionKey: false });
+schema.index({ shopId: 1, returnedAt: -1 });
+export const CustomerReturn = mongoose.model('CustomerReturn', schema);

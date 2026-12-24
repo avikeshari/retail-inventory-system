@@ -1,0 +1,18 @@
+import * as service from '../services/catalogue.service.js';
+import { asyncHandler } from '../../../shared/utils/async-handler.js';
+const ctx = req => ({ shopId: req.auth.shopId, operatorId: req.auth.operatorId, requestId: req.id });
+const send = (res, data, status = 200) => res.status(status).json({ success: true, data });
+export const createCategory = asyncHandler(async (req, res) => send(res, await service.createCategory(ctx(req), req.validated.body), 201));
+export const listCategories = asyncHandler(async (req, res) => send(res, await service.listCategories(req.auth.shopId, req.validated.query)));
+export const updateCategory = asyncHandler(async (req, res) => send(res, await service.updateCategory(ctx(req), req.validated.params.id, req.validated.body)));
+export const createVendor = asyncHandler(async (req, res) => send(res, await service.createVendor(ctx(req), req.validated.body), 201));
+export const listVendors = asyncHandler(async (req, res) => send(res, await service.listVendors(req.auth.shopId, req.validated.query)));
+export const updateVendor = asyncHandler(async (req, res) => send(res, await service.updateVendor(ctx(req), req.validated.params.id, req.validated.body)));
+export const createProduct = asyncHandler(async (req, res) => send(res, await service.createProduct(ctx(req), req.validated.body), 201));
+export const listProducts = asyncHandler(async (req, res) => send(res, await service.listProducts(req.auth.shopId, req.validated.query)));
+export const updateProduct = asyncHandler(async (req, res) => send(res, await service.updateProduct(ctx(req), req.validated.params.id, req.validated.body)));
+export const lookupProduct = asyncHandler(async (req, res) => send(res, await service.lookupProduct(req.auth.shopId, req.validated.query.code)));
+export const createVendorProduct = asyncHandler(async (req, res) => send(res, await service.createVendorProduct(ctx(req), req.validated.body), 201));
+export const listVendorProducts = asyncHandler(async (req, res) => send(res, await service.listVendorProducts(req.auth.shopId, req.validated.query)));
+export const createPrice = asyncHandler(async (req, res) => send(res, await service.createPrice(ctx(req), req.validated.body), 201));
+export const listPriceHistory = asyncHandler(async (req, res) => send(res, await service.listPriceHistory(req.auth.shopId, req.validated.params.productId)));

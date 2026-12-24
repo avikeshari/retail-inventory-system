@@ -1,0 +1,5 @@
+import mongoose from 'mongoose';
+const { Schema } = mongoose;
+const schema = new Schema({ shopId: { type: Schema.Types.ObjectId, required: true, index: true }, importType: { type: String, enum: ['OPENING_STOCK','SALES'], required: true }, fileName: String, fileChecksum: { type: String, required: true }, state: { type: String, enum: ['UPLOADED','PREVIEW_READY','COMMITTING','COMMITTED','FAILED'], default: 'UPLOADED' }, source: String, mapping: Schema.Types.Mixed, rows: [{ rowNumber: Number, externalTxId: String, code: String, qty: String, unitPrice: String, status: { type: String, enum: ['ACCEPTED','REJECTED','DUPLICATE','UNRESOLVED','COMMITTED'] }, errorReason: String, productId: { type: Schema.Types.ObjectId, ref: 'Product' }, raw: Schema.Types.Mixed }], summary: { total: Number, accepted: Number, rejected: Number, duplicates: Number, unresolved: Number }, operatorId: { type: Schema.Types.ObjectId, required: true }, committedAt: Date }, { timestamps: true, versionKey: false });
+schema.index({ shopId: 1, importType: 1, fileChecksum: 1 }, { unique: true });
+export const ImportJob = mongoose.model('ImportJob', schema);
